@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuenta Clara · Boletas de honorarios sin sorpresas</title>
+  <meta name="description" content="Calcula la retención de tus boletas de honorarios, ordena lo que te deben y prepárate para la Operación Renta. Para freelancers en Chile." />
+  <meta property="og:title" content="Cuenta Clara · Boletas de honorarios sin sorpresas" />
+  <meta property="og:description" content="Sabe cuánto te llega antes de emitir la boleta." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#15233B" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Aplica el tema guardado ANTES de pintar, para que no parpadee -->
+  <script>
+    try {
+      const t = localStorage.getItem("cc-tema");
+      if (t) document.documentElement.dataset.tema = t;
+    } catch {}
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a href="#" class="marca"><span class="marca__icono" aria-hidden="true"></span>Cuenta Clara</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#como">Cómo funciona</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+    </nav>
+    <button class="tema" id="botonTema" type="button" aria-label="Cambiar a modo oscuro">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== HERO con la boleta viva ===== -->
+    <section class="hero">
+      <div class="hero__texto">
+        <h1>Emite tu boleta sabiendo cuánto te va a llegar.</h1>
+        <p>
+          Cuenta Clara calcula la retención de tus boletas de honorarios, te avisa quién no te ha pagado
+          y deja tus números listos para la Operación Renta.
+        </p>
+        <a class="boton" href="#precios">Crear cuenta gratis</a>
+        <p class="hero__letra">Sin tarjeta de crédito. Plan gratis para siempre hasta 5 boletas al mes.</p>
+      </div>
+
+      <div class="boleta" aria-labelledby="tituloBoleta">
+        <div class="boleta__papel">
+          <p class="boleta__titulo" id="tituloBoleta">Simula tu boleta</p>
+
+          <div class="modo" role="radiogroup" aria-label="Qué monto conoces">
+            <label><input type="radio" name="modo" value="bruto" checked /> Sé el bruto</label>
+            <label><input type="radio" name="modo" value="liquido" /> Quiero un líquido exacto</label>
+          </div>
+
+          <label class="boleta__campo" for="monto">
+            <span id="etiquetaMonto">Monto bruto que vas a cobrar</span>
+            <span class="boleta__entrada">
+              <span aria-hidden="true">$</span>
+              <input id="monto" inputmode="numeric" autocomplete="off" value="500.000" />
+            </span>
+          </label>
+
+          <dl class="boleta__lineas" aria-live="polite">
+            <div><dt>Total honorarios</dt><dd id="lineaBruto">$500.000</dd></div>
+            <div><dt>Retención <span id="tasaTexto">15,25&nbsp;%</span></dt><dd id="lineaRetencion">−$76.250</dd></div>
+            <div class="boleta__total"><dt>Te llega</dt><dd id="lineaLiquido">$423.750</dd></div>
+          </dl>
+          <p class="boleta__nota">Retención 2026 según la Ley 21.133. En 2027 sube a 16&nbsp;%.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CÓMO FUNCIONA ===== -->
+    <section class="seccion" id="como" aria-labelledby="tituloComo">
+      <h2 id="tituloComo">Lo que hace por ti cada mes</h2>
+      <ul class="funciones">
+        <li>
+          <h3>Calcula antes de emitir</h3>
+          <p>Escribe lo que acordaste con tu cliente y ve al instante el bruto, la retención y el líquido. Si te pidieron "500 líquidos", te dice qué bruto poner.</p>
+        </li>
+        <li>
+          <h3>Sigue lo que te deben</h3>
+          <p>Marca cada boleta como pagada o pendiente. A los 30 días sin pago te sugerimos un correo amable para recordarle a tu cliente.</p>
+        </li>
+        <li>
+          <h3>Llega ordenado a la Operación Renta</h3>
+          <p>En abril tienes el total del año, lo retenido y una estimación de tu devolución o pago, separado por cliente.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== PRECIOS (tabla comparativa) ===== -->
+    <section class="seccion precios" id="precios" aria-labelledby="tituloPrecios">
+      <div class="precios__cabecera">
+        <h2 id="tituloPrecios">Precios</h2>
+        <div class="periodo" role="radiogroup" aria-label="Periodo de pago">
+          <label><input type="radio" name="periodo" value="mensual" checked /> Mensual</label>
+          <label><input type="radio" name="periodo" value="anual" /> Anual <span class="ahorro">2 meses gratis</span></label>
+        </div>
+      </div>
+
+      <div class="tabla-envoltura">
+        <table class="tabla">
+          <caption class="solo-lectores">Comparación de planes</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="solo-lectores">Característica</span></th>
+              <th scope="col">Gratis<span class="precio" data-mensual="0" data-anual="0">$0</span></th>
+              <th scope="col" class="destacado">Independiente<span class="precio" data-mensual="3990" data-anual="39900">$3.990</span></th>
+              <th scope="col">Estudio<span class="precio" data-mensual="9990" data-anual="99900">$9.990</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Boletas al mes</th><td>5</td><td class="destacado">Ilimitadas</td><td>Ilimitadas</td></tr>
+            <tr><th scope="row">Simulador de retención</th><td>Sí</td><td class="destacado">Sí</td><td>Sí</td></tr>
+            <tr><th scope="row">Recordatorios de cobro</th><td>No</td><td class="destacado">Sí</td><td>Sí</td></tr>
+            <tr><th scope="row">Resumen para la Operación Renta</th><td>No</td><td class="destacado">Sí</td><td>Sí</td></tr>
+            <tr><th scope="row">Personas en la cuenta</th><td>1</td><td class="destacado">1</td><td>Hasta 5</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td></td>
+              <td><a class="boton boton--secundario" href="#">Empezar gratis</a></td>
+              <td class="destacado"><a class="boton" href="#">Probar 30 días</a></td>
+              <td><a class="boton boton--secundario" href="#">Probar 30 días</a></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="precios__nota" id="notaPeriodo">Precios mensuales en pesos chilenos, IVA incluido.</p>
+    </section>
+
+    <!-- ===== PREGUNTAS (details/summary: acordeón sin JavaScript) ===== -->
+    <section class="seccion" id="preguntas" aria-labelledby="tituloPreguntas">
+      <h2 id="tituloPreguntas">Preguntas frecuentes</h2>
+      <div class="preguntas">
+        <details>
+          <summary>¿Cuenta Clara emite la boleta por mí en el SII?</summary>
+          <p>No. Tú sigues emitiendo en sii.cl. Cuenta Clara te dice qué montos poner y después registras la boleta con su número para hacerle seguimiento.</p>
+        </details>
+        <details>
+          <summary>¿Por qué me retienen un porcentaje?</summary>
+          <p>La retención se usa para pagar tus cotizaciones de salud, pensión y seguros, y el resto queda como pago anticipado de impuestos. En la Operación Renta se hace el cálculo final.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa con mis datos si cancelo?</summary>
+          <p>Puedes descargar todas tus boletas en un archivo Excel en cualquier momento. Al cancelar, borramos tu cuenta a los 30 días.</p>
+        </details>
+        <details>
+          <summary>¿Sirve si emito boletas con retención del receptor?</summary>
+          <p>Sí. Cuando la empresa retiene por ti, igual registras la boleta para saber cuánto te depositará y cuánto queda a cuenta de impuestos.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Cuenta Clara es un producto ficticio creado como proyecto de portafolio por <a href="https://github.com/bravo234">Gabriel V</a>. Los cálculos son referenciales.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
